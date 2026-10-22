@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Tech Quiz App | Task 4</title>
+    <link rel="icon" type="image/svg+xml" href="images/icons/brain.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="quiz-container">
+    <button id="theme-btn" class="theme-btn" aria-label="Toggle dark / light mode"><img id="theme-ico" class="ico" src="images/icons/sun.svg" alt=""></button>
+
+    <!-- AUTH SCREEN -->
+    <section id="auth-screen">
+        <h1><img class="ico" src="images/icons/brain.svg" alt=""> Tech Skill Quiz</h1>
+        <p class="sub">Login to save your scores online</p>
+        <input id="auth-name" class="field" maxlength="16" placeholder="Display name" hidden>
+        <input id="auth-email" class="field" type="email" placeholder="Email" autocomplete="email">
+        <input id="auth-pass" class="field" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+        <p id="auth-msg" class="auth-msg" hidden></p>
+        <button id="auth-submit" class="btn wide">Login</button>
+        <button id="google-btn" class="btn ghost wide">Continue with Google</button>
+        <p class="sub"><span id="auth-switch-text">New here?</span> <a id="auth-toggle" href="#">Create an account</a></p>
+        <button id="guest-btn" class="link-btn center-btn">Play as guest (scores stay on this device)</button>
+    </section>
+
+    <!-- START SCREEN -->
+    <section id="start-screen">
+        <h1><img class="ico" src="images/icons/brain.svg" alt=""> Tech Skill Quiz</h1>
+        <p class="sub">Pick a topic, beat the clock, climb the leaderboard</p>
+        <div id="stats" class="stats"></div>
+        <div class="userbar"><span id="user-label"><img class="ico" src="images/icons/user.svg" alt=""> Guest</span><button id="logout-btn" class="link-btn">Login</button></div>
+        <input id="player-name" maxlength="16" placeholder="Enter your name" autocomplete="off" hidden>
+        <div id="topic-grid" class="topic-grid"></div>
+        <button id="show-lb" class="btn ghost"><img class="ico" src="images/icons/trophy.svg" alt=""> View Leaderboard</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" hidden>
+        <div class="quiz-header">
+            <div>
+                <h2>Tech Skill Quiz</h2>
+                <span id="category-badge" class="badge">All Topics</span>
+            </div>
+            <div class="timer" id="timer"><img class="ico" src="images/icons/clock.svg" alt=""> <span id="time-left">15</span>s</div>
+        </div>
+        <div class="progress"><div id="progress"></div></div>
+
+        <div class="question-meta">
+            <span>Question <span id="current-q">1</span> of <span id="total-q">10</span></span>
+            <span id="score-live">Score: 0</span>
+        </div>
+
+        <div id="banner-box"></div>
+        <pre id="code-box" class="code-box" hidden></pre>
+
+        <h3 id="question-text">Loading question...</h3>
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="lifelines">
+            <button id="fifty-btn" class="btn-lifeline"><img class="ico" src="images/icons/bolt.svg" alt=""> 50/50 <small>(1)</small></button>
+            <button id="hint-btn" class="btn-lifeline"><img class="ico" src="images/icons/bulb.svg" alt=""> Hint <small>(1)</small></button>
+        </div>
+        <p id="hint-text" class="hint-box" hidden></p>
+        <p id="explain-text" class="explain-box" hidden></p>
+
+        <div class="quiz-footer">
+            <button id="quit-btn" class="btn ghost">&lsaquo; Back</button>
+            <button id="next-btn" class="btn" disabled>Next Question</button>
+        </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="result-card" hidden>
+        <h2><img class="ico" src="images/icons/star.svg" alt=""> Quiz Completed!</h2>
+        <p class="final-score"><span id="score">0</span> points</p>
+        <p class="remark"><span id="correct-count">0</span> / <span id="max-score">10</span> correct · <span id="result-remark"></span></p>
+        <div class="leaderboard-box">
+            <h3><img class="ico" src="images/icons/trophy.svg" alt=""> Top Players</h3>
+            <ol id="result-lb" class="lb-list"></ol>
+        </div>
+        <div class="btn-row">
+            <button id="retry-btn" class="btn">Play Again</button>
+            <button id="home-btn" class="btn ghost">Change Topic</button>
+        </div>
+    </section>
+
+    <!-- LEADERBOARD SCREEN -->
+    <section id="lb-screen" hidden>
+        <h2 class="center"><img class="ico" src="images/icons/trophy.svg" alt=""> Leaderboard</h2>
+        <div class="tabs" id="lb-tabs">
+            <button class="tab" data-mode="global"><img class="ico" src="images/icons/globe.svg" alt=""> Global</button>
+            <button class="tab" data-mode="mine"><img class="ico" src="images/icons/user.svg" alt=""> My Scores</button>
+        </div>
+        <ol id="lb-list" class="lb-list"></ol>
+        <div class="btn-row">
+            <button id="back-btn" class="btn">Back</button>
+            <button id="clear-lb" class="btn ghost">Clear</button>
+        </div>
+    </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="questions-extra.js"></script>
+<script src="script.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
