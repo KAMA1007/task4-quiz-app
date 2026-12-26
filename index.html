@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pro Tech Quiz App | Task 4</title>
     <link rel="icon" type="image/svg+xml" href="images/icons/brain.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,6 +34,7 @@
         <div class="userbar"><span id="user-label"><img class="ico" src="images/icons/user.svg" alt=""> Guest</span><button id="logout-btn" class="link-btn">Login</button></div>
         <input id="player-name" maxlength="16" placeholder="Enter your name" autocomplete="off" hidden>
         <div id="topic-grid" class="topic-grid"></div>
+        <div id="past-box"></div>
         <button id="show-lb" class="btn ghost"><img class="ico" src="images/icons/trophy.svg" alt=""> View Leaderboard</button>
     </section>
 
@@ -71,6 +73,8 @@
         </div>
     </section>
 
+    <section id="exam-screen" hidden></section>
+
     <!-- RESULT SCREEN -->
     <section id="result-screen" class="result-card" hidden>
         <h2><img class="ico" src="images/icons/star.svg" alt=""> Quiz Completed!</h2>
@@ -104,7 +108,9 @@
 
 <script src="questions.js"></script>
 <script src="questions-extra.js"></script>
+<script src="questions-bit.js"></script>
 <script src="script.js"></script>
+<script src="exam.js"></script>
 <script type="module" src="firebase.js"></script>
 </body>
 </html>

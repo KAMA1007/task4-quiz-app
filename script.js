@@ -17,12 +17,15 @@ const THEMES = {
   "csharp":     { c1: "#7b2ff7", c2: "#ec4899" },
   "sql":        { c1: "#14b8a6", c2: "#3b82f6" },
   "cyber":      { c1: "#22c55e", c2: "#0f172a" },
+  "it1206":     { c1: "#06b6d4", c2: "#3b82f6" },
+  "it1406":     { c1: "#f97316", c2: "#ef4444" },
+  "it1506":     { c1: "#14b8a6", c2: "#7b2ff7" },
   "mixed":      { c1: "#00d4ff", c2: "#7b2ff7" },
 };
 const LOGOS = {
   "html-css": ["html5", "css3"], "javascript": ["javascript"], "web-git": ["git", "github"],
   "it-basics": ["chip"], "python": ["python"], "csharp": ["csharp"], "sql": ["mysql"],
-  "cyber": ["shield"], "mixed": ["mixed"],
+  "cyber": ["shield"], "it1206": ["chip"], "mixed": ["mixed"],
 };
 
 // Gradient banner with logo tiles; pass a custom image path to use your own picture instead
@@ -40,7 +43,7 @@ function makeBanner(id, custom) {
 }
 
 const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const show = name => ["auth", "start", "quiz", "result", "lb"].forEach(s => $(s + "-screen").hidden = s !== name);
+const show = name => ["auth", "start", "quiz", "result", "lb", "exam"].forEach(s => $(s + "-screen").hidden = s !== name);
 
 // ---------- State ----------
 let topicId = "mixed", questions = [], idx = 0, score = 0, correct = 0;
@@ -81,8 +84,8 @@ function buildTopics() {
   $("stats").innerHTML = `<div><b>${QUIZ_BANK.length}</b><span>Topics</span></div><div><b>${totalQs}</b><span>Questions</span></div><div><b>${TIME_PER_Q}s</b><span>Per question</span></div>`;
   const grid = $("topic-grid");
   grid.innerHTML = "";
-  [...QUIZ_BANK, { id: "mixed", title: "Mixed Challenge", description: "Random from every topic", questions: [] }].forEach(t => {
-    const total = t.id === "mixed" ? QUIZ_BANK.reduce((n, x) => n + x.questions.length, 0) : t.questions.length;
+  [...QUIZ_BANK.filter(t => !t.bit), { id: "mixed", title: "Mixed Challenge", description: "Random from every topic", questions: [] }].forEach(t => {
+    const total = t.id === "mixed" ? QUIZ_BANK.filter(x => !x.bit).reduce((n, x) => n + x.questions.length, 0) : t.questions.length;
     const b = document.createElement("button");
     b.className = "topic-card";
     b.innerHTML = `<strong></strong><small></small>`;
@@ -92,15 +95,22 @@ function buildTopics() {
     b.addEventListener("click", () => startQuiz(t.id));
     grid.appendChild(b);
   });
+  grid.append(el("h2", "grid-head", "BIT Semester 1"));
+  QUIZ_BANK.filter(t => t.bit).forEach(t => {
+    const card = el("div", "topic-card"), modes = el("div", "modes");
+    modes.append(btn("", "Practice", () => startQuiz(t.id)), btn("", "Exam", () => examStart(t.id)));
+    card.append(makeBanner(t.id), el("strong", "", t.title), el("small", "", `${t.questions.length} questions`), modes);
+    grid.append(card);
+  });
 }
 
 // ---------- Quiz flow ----------
 function startQuiz(id) {
   topicId = id;
   const pool = QUIZ_BANK
-    .filter(t => id === "mixed" || t.id === id)
+    .filter(t => id === "mixed" ? !t.bit : t.id === id)
     .flatMap(t => t.questions.map(q => ({ ...q, topic: t.id })));
-  questions = shuffle(pool).slice(0, QUESTIONS_PER_GAME).map(q => ({
+  questions = shuffle(pool).slice(0, QUIZ_BANK.find(t => t.id === id)?.bit ? 15 : QUESTIONS_PER_GAME).map(q => ({
     ...q, opts: shuffle(q.options.map((text, i) => ({ text, ok: i === q.answer })))
   }));
   idx = 0; score = 0; correct = 0;
@@ -142,7 +152,10 @@ function loadQuestion() {
 
 function startTimer() {
   clearInterval(timer);
-  timeLeft = TIME_PER_Q;
+  const untimed = !!QUIZ_BANK.find(t => t.id === topicId)?.bit;   // BIT practice has no timer
+  $("timer").hidden = untimed;
+  timeLeft = untimed ? 0 : TIME_PER_Q;
+  if (untimed) return;
   const tick = () => {
     $("time-left").textContent = timeLeft;
     $("timer").classList.toggle("warn", timeLeft <= 5);
@@ -331,5 +344,5 @@ try { savedTheme = localStorage.getItem("quizTheme"); } catch (e) {}
 applyTheme(savedTheme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
 $("theme-btn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
-buildTopics();
+window.addEventListener("DOMContentLoaded", buildTopics);
 show("auth");
